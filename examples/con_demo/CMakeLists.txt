@@ -1,0 +1,7 @@
+add_executable(con_demo main.cpp)
+target_include_directories(con_demo PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(con_demo PRIVATE ftxone)
+target_compile_features(con_demo PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(con_demo PRIVATE /utf-8 /W3)
+endif()
