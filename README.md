@@ -8,10 +8,11 @@ It collapses the entire FTXUI library into two files — `ftxui.hpp` and `ftxui.
 
 ## Why amalgamate?
 
-FTXUI's standard distribution is a multi-directory CMake project with dozens of source files. That is the right choice for the library itself, but it adds friction when you want to:
+FTXUI's standard distribution is a multi-directory project with dozens of source files. That is the right choice for the library itself, but it adds friction when you want to:
 
-- embed FTXUI in a project that does not already use CMake,
+- embed FTXUI in a project that does not already use CMake or the other build systems,
 - avoid submodule or package-manager dependencies,
+- use it in an embedded environment with compiling restraints
 - ship a self-contained code drop to a team or client, or
 - just have `#include "ftxui.hpp"` be the complete answer.
 
@@ -25,6 +26,7 @@ ftxone provides a pre-amalgamated snapshot of **FTXUI v6.1.9** that works as a p
 |------|---------|
 | `ftxui.hpp` | Single include — exposes the complete FTXUI public API |
 | `ftxui.cpp` | Single compile unit — add this one file to your build |
+| `amalgamate.py` | Regenerates `ftxui.hpp` / `ftxui.cpp` from a fresh FTXUI checkout |
 
 ---
 
@@ -150,6 +152,22 @@ The demo is built on a small `Module` / `IOConnection` abstraction (see `module.
 
 On Windows the `net_demo` links `ws2_32` automatically via CMake.  
 The ftxone library itself has no extra link dependencies.
+
+---
+
+## Regenerating from a newer FTXUI
+
+`ftxui.hpp` and `ftxui.cpp` are pre-generated from FTXUI v6.1.9. To regenerate from a different version:
+
+```bash
+# Clone the desired FTXUI tag into lib/FTXUI
+git clone --branch v6.1.9 https://github.com/ArthurSonzogni/FTXUI lib/FTXUI
+
+# Regenerate
+python amalgamate.py
+```
+
+The script writes directly to the project root, overwriting `ftxui.hpp` and `ftxui.cpp`. It also applies a small set of name-collision fixes required for the single-translation-unit build (documented inside `amalgamate.py`).
 
 ---
 
